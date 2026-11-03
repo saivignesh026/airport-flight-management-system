@@ -163,7 +163,23 @@ and workers. Without one, the application generates a temporary key at startup.
 python app.py
 ```
 
-Open http://127.0.0.1:5000/. For local debugging, set `FLASK_DEBUG=1` explicitly.
+Open http://127.0.0.1:5000/.
+
+For local debugging on Windows PowerShell, run:
+
+```powershell
+.\venv\Scripts\python.exe -m flask --app app run --debug
+```
+
+Custom error pages have been removed. Debug mode shows the original exception
+and traceback in the browser; normal mode logs the traceback in the terminal
+and uses Flask's standard error responses. Use debug mode only locally.
+
+If MySQL reports error `1449` with `The user specified as a definer
+('avnadmin'@'%') does not exist`, the imported database views or routines refer
+to an account missing from this MySQL server. Their `DEFINER` must be updated
+to an existing account with the required permissions. Removing error pages
+does not change those database definitions.
 
 ## Verification
 
